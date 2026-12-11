@@ -1,42 +1,49 @@
-# TdxQuant 技能 - 通达信量化交易助手
+[English](README.md) | [简体中文](README.zh-CN.md)
+
+# TdxQuant Skill — Tongdaxin Quantitative Trading Assistant
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Claude](https://img.shields.io/badge/Claude-Skill-green.svg)](https://claude.ai)
 [![Python](https://img.shields.io/badge/Python-3.7+-yellow.svg)](https://www.python.org)
 
-> 完整的通达信 TdxQuant 量化交易平台 Claude AI 技能 - 涵盖从数据获取到策略执行的全流程指南
+> A Claude AI skill for Tongdaxin's TdxQuant platform, covering data access through strategy execution.
 
-## 📖 简介
+## 📖 Introduction
 
-本技能为 Claude AI 提供通达信 TdxQuant 量化交易平台的完整使用指南。当您需要获取 A 股市场数据、开发量化交易策略、进行 K 线分析或技术指标计算时，Claude 会自动使用此技能为您提供专业支持。
+This skill packages a TdxQuant usage guide for Claude AI. It helps with A-share market data, quantitative-strategy development, candlestick analysis, and technical indicators when installed and selected by the host. Activation depends on the host and its skill rules; a relevant question alone is not proof that the skill loaded or that the SDK connected.
 
-### ✨ 核心特性
+### ✨ Core features
 
-- 📊 **全面的 API 覆盖** - 涵盖所有 15 个 TdxQuant 核心模块
-- 🚀 **实战策略示例** - 5 个完整的量化交易策略代码
-- 🇨🇳 **中文原生支持** - 完全中文文档和代码注释
-- 💡 **最佳实践指导** - 数据获取、性能优化、错误处理技巧
-- 🎯 **智能触发** - 自动识别 A 股数据需求并激活技能
+- 📊 **API guide:** covers 15 core TdxQuant modules.
+- 🚀 **Strategy examples:** five examples covering practical workflows.
+- 🇨🇳 **Chinese reference:** `SKILL.md` and the original code comments are Chinese; this README supplies complete English installation and usage instructions.
+- 💡 **Best practices:** data access, performance, and error handling.
+- 🎯 **Skill matching:** declares relevant A-share and TdxQuant tasks for the host to match.
 
-## 🎯 适用场景
+This repository supplies documentation and examples, not the TdxQuant SDK, a Tongdaxin terminal, an account, or market-data rights. Available methods and trading permissions depend on your installed vendor version and entitlements. This documentation update did not connect to an account or verify live trading.
 
-当您在 Claude 中询问以下任何内容时，此技能会自动激活：
+## 🎯 Use cases
 
-- 获取 A 股市场数据（实时行情、历史 K 线、财务数据）
-- 通达信平台使用问题
-- 量化交易策略开发
-- K 线分析、技术指标计算
-- 实时行情订阅与监控
-- 股票选股策略
-- 回测框架搭建
-- 财务数据查询
-- 交易接口调用
-- 自定义板块管理
-- 可转债、ETF、新股申购信息
+The skill declares the following topics for use in Claude:
 
-## 📚 内容概览
+- A-share market data: real-time quotes, historical candles, financial data.
+- Tongdaxin platform questions.
+- Quantitative-strategy development.
+- Candlestick analysis and technical indicators.
+- Live quote subscriptions and monitoring.
+- Stock-screening strategies.
+- Backtesting frameworks.
+- Financial-data queries.
+- Trading API calls.
+- Custom sector/block management.
+- Convertible bonds, ETFs, and IPO subscription information.
 
-### 1. 快速开始
+## 📚 Contents
+
+### 1. Quick start
+
+This example initializes the SDK, requests the latest 30 daily records for Ping An Bank, prints the result, and closes the connection. The original Chinese comments and API identifiers are retained in SDK examples.
+
 ```python
 from tqcenter import tq
 
@@ -55,75 +62,94 @@ print(data)
 tq.close()
 ```
 
-### 2. 核心 API 模块（15 个完整模块）
+### 2. Core API modules — 15 modules
 
-| 模块 | 功能 | 主要 API |
+| Module | Purpose | Main APIs |
 |------|------|----------|
-| **初始化** | 连接管理 | `tq.initialize()`, `tq.close()` |
-| **行情数据** | K线、快照、除权 | `get_market_data()`, `get_full_tick()` |
-| **实时订阅** | 行情推送 | `subscribe_hq()`, `unsubscribe_hq()` |
-| **板块列表** | 板块、成分股查询 | `get_sector_list()`, `get_stock_list_in_sector()` |
-| **财务数据** | 200+ 财务字段 | `get_financial()`, `get_profitability()` 等 |
-| **交易日历** | 交易日查询 | `get_trading_calendar()`, `get_trading_dates()` |
-| **消息预警** | 预警、消息推送 | `send_warn()`, `send_message()` |
-| **自定义板块** | 板块管理 | `create_sector()`, `send_user_block()` |
-| **缓存刷新** | 数据更新 | `refresh_cache()`, `refresh_kline()` |
-| **特殊信息** | 可转债、ETF、IPO | `get_cb_info()`, `get_ipo_info()` |
-| **交易接口** | 下单、撤单、查询 | `order_stock()`, `cancel_order_stock()` |
-| **数据工具** | 数据处理、公式 | `price_df()`, `formula_zb()` |
-| **常量定义** | 市场、周期、订单类型 | 市场代码、周期参数等 |
-| **量化入门** | 5步交易流程 | 从想法到实盘 |
-| **策略示例** | 5个完整策略 | 选股、预警、回测、监控、财务 |
+| **Initialization** | Connection management | `tq.initialize()`, `tq.close()` |
+| **Market data** | Candles, snapshots, adjustments | `get_market_data()`, `get_full_tick()` |
+| **Live subscriptions** | Quote updates | `subscribe_hq()`, `unsubscribe_hq()` |
+| **Sector lists** | Sectors and constituents | `get_sector_list()`, `get_stock_list_in_sector()` |
+| **Financial data** | Guide to 200+ financial fields | `get_financial()`, `get_profitability()`, etc. |
+| **Trading calendar** | Trading-day queries | `get_trading_calendar()`, `get_trading_dates()` |
+| **Alerts and messages** | Warnings and message delivery | `send_warn()`, `send_message()` |
+| **Custom sectors** | Sector management | `create_sector()`, `send_user_block()` |
+| **Cache refresh** | Data updates | `refresh_cache()`, `refresh_kline()` |
+| **Special information** | Convertible bonds, ETFs, IPOs | `get_cb_info()`, `get_ipo_info()` |
+| **Trading** | Orders, cancellation, queries | `order_stock()`, `cancel_order_stock()` |
+| **Data tools** | Processing and formulas | `price_df()`, `formula_zb()` |
+| **Constants** | Markets, periods, order types | Market codes, period parameters, etc. |
+| **Quantitative introduction** | Five-step trading workflow | From an idea to live execution |
+| **Strategy examples** | Five examples | Screening, alerts, backtesting, monitoring, financial data |
 
-### 3. 实战策略示例
+### 3. Strategy examples
 
-#### 📈 连续上涨选股策略
-从板块中筛选连续上涨 N 天的股票并添加到自定义板块
+#### 📈 Consecutive-rise screening
 
-#### 📊 均线金叉预警策略
-计算均线交叉信号并发送买卖预警
+Select stocks from a sector that rose for N consecutive days and add them to a custom sector.
 
-#### 💰 财务指标选股策略
-基于 ROE、负债率、增长率等指标筛选优质股票
+#### 📊 Moving-average crossover alerts
 
-#### ⚡ 实时涨幅监控策略
-订阅板块股票，实时监控涨幅突破并发送预警
+Compute moving-average crossovers and send buy/sell alerts.
 
-#### 📉 技术指标回测策略
-使用 VectorBT 进行均线策略回测并生成报告
+#### 💰 Financial-metric screening
 
-## 🛠️ 安装使用
+Screen using ROE, debt ratios, growth rates, and other metrics.
 
-### 方式 1：Claude Code 用户（推荐）
+#### ⚡ Live percentage-gain monitoring
 
-1. **克隆本仓库**
+Subscribe to a sector's stocks and send alerts when percentage gains cross a threshold.
+
+#### 📉 Technical-indicator backtesting
+
+Use VectorBT to backtest a moving-average strategy and generate a report.
+
+## 🛠️ Installation and use
+
+### Method 1: Claude Code users — recommended
+
+1. **Clone this repository.**
+
    ```bash
-   git clone https://github.com/your-username/tdxquant-skill.git
+   git clone https://github.com/Alervery/TdxQuant_skill.git
    ```
 
-2. **复制到技能目录**
+2. **Copy it to the skill directory.** Run from the parent directory containing the clone:
+
    ```bash
-   cp -r tdxquant-skill ~/.claude/skills/tdxquant
+   cp -r TdxQuant_skill ~/.claude/skills/tdxquant
    ```
 
-3. **重启 Claude Code** - 技能会自动加载
+3. **Restart Claude Code** so the host can load the skill.
 
-### 方式 2：手动安装
+### Method 2: manual installation
 
-1. 下载 `SKILL.md` 文件
-2. 放置到 `~/.claude/skills/tdxquant/SKILL.md`
-3. 重启 Claude Code
+1. Download `SKILL.md`.
+2. Place it at `~/.claude/skills/tdxquant/SKILL.md`.
+3. Restart Claude Code.
 
-### 验证安装
+The commands above use shell syntax. On Windows, copy the directory/file to the equivalent path under your own user profile using PowerShell or File Explorer.
 
-在 Claude 中询问：
-> "帮我用 TdxQuant 获取平安银行最近 30 天的股价数据"
+### Check the installation
 
-如果 Claude 提供了完整的代码示例，说明技能已成功加载！
+Ask Claude:
 
-## 📖 使用示例
+> Use TdxQuant to get Ping An Bank's stock prices for the last 30 days.
 
-### 示例 1：获取股票数据
+A matching answer can help confirm skill availability. Separately check the host's loaded skills and run a read-only SDK example in your own environment. Generated code alone does not prove a connection worked.
+
+### Configure the SDK, update, or remove
+
+Skill installation does not install the SDK. Use a Tongdaxin terminal with the TQ plugin enabled and the vendor-supported Python environment that provides `tqcenter`. Download the historical data needed for your query. Run examples as script files so `tq.initialize(__file__)` receives a real file path. `SKILL.md` contains the longer Chinese API reference; the initialization, quote, subscription, and financial examples below are explained here in English.
+
+There is no application build step for this documentation repository. To update, pull the repository's latest changes and copy the updated skill into your host's skill directory, keeping personal credentials and local notes separate. Restart the host. To remove the skill, remove its installed directory; the Tongdaxin terminal and SDK remain separate.
+
+## 📖 Usage examples
+
+### Example 1: historical stock data
+
+Requests 2024 daily data for two stocks, using front-adjusted prices and filled data, then closes the connection.
+
 ```python
 from tqcenter import tq
 
@@ -143,7 +169,10 @@ data = tq.get_market_data(
 tq.close()
 ```
 
-### 示例 2：实时监控预警
+### Example 2: live monitoring and alerts
+
+Parses callback JSON, compares the latest price with the previous close, and sends an alert when the gain exceeds 5%. The Chinese alert text is example content. Subscription/process lifetime must be managed in your own script and SDK environment.
+
 ```python
 import json
 from tqcenter import tq
@@ -168,7 +197,10 @@ tq.initialize(__file__)
 tq.subscribe_hq(['600519.SH'], callback=price_callback)
 ```
 
-### 示例 3：财务选股策略
+### Example 3: financial screening
+
+Gets the market-code `23` stock list and financial data, selects ROE above 15% and debt/assets below 60%, and writes the results to the custom sector `QUALITY`. `优质股` is its example display name. This changes a local custom sector; it does not place orders.
+
 ```python
 from tqcenter import tq
 
@@ -200,64 +232,64 @@ tq.send_user_block('QUALITY', filtered)
 tq.close()
 ```
 
-## 🔧 系统要求
+## 🔧 Requirements
 
-- **Python**: 3.7+
-- **通达信终端**: 支持 TQ 插件版本
-- **操作系统**: Windows
-- **Claude Code**: 最新版本
+- **Python:** 3.7+ as documented by this guide; use the version supported by your installed SDK.
+- **Tongdaxin terminal:** a version supporting the TQ plugin.
+- **Operating system:** Windows.
+- **Claude Code:** a version with local skill support.
 
-## 📚 完整文档
+## 📚 Full documentation
 
-本技能包含以下完整文档：
+The Chinese `SKILL.md` covers:
 
-- **平台介绍** - TdxQuant 功能特性
-- **环境配置** - 安装和设置步骤
-- **API 参考** - 所有函数的详细说明
-- **实战示例** - 可直接运行的策略代码
-- **最佳实践** - 性能优化和错误处理
-- **常见问题** - FAQ 和代码速查表
+- **Platform overview:** TdxQuant capabilities.
+- **Environment setup:** installation and configuration.
+- **API reference:** function descriptions.
+- **Examples:** strategy code.
+- **Best practices:** performance and error handling.
+- **Common questions:** FAQ and code lookup.
 
-查看 `SKILL.md` 获取完整文档。
+Read `SKILL.md` for that extended reference. Coverage describes the documentation, not a guarantee that every API works in every provider version.
 
-## 🤝 贡献指南
+## 🤝 Contributing
 
-欢迎提交 Issue 和 Pull Request！
+Issues and pull requests are welcome.
 
-### 贡献方式
+### Workflow
 
-1. Fork 本仓库
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启 Pull Request
+1. Fork this repository.
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`).
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`).
+4. Push the branch (`git push origin feature/AmazingFeature`).
+5. Open a pull request.
 
-### 贡献内容建议
+### Suggested contributions
 
-- 🐛 Bug 修复
-- ✨ 新增策略示例
-- 📖 文档改进
-- 🌐 国际化翻译
-- ⚡ 性能优化
+- 🐛 Bug fixes.
+- ✨ Strategy examples.
+- 📖 Documentation improvements.
+- 🌐 Translations.
+- ⚡ Performance improvements.
 
-## 📜 许可证
+## 📜 License
 
-本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件
+Repository materials use MIT; see [LICENSE](LICENSE). This does not grant a license to third-party SDKs, terminal software, market data, or trading services.
 
-## 🙏 致谢
+## 🙏 Acknowledgments
 
-- [TdxQuant](https://github.com/xxx111ooo/TdxQuant_Docs) - 通达信量化交易平台
-- [Claude Code](https://claude.ai/code) - Claude AI 代码助手
-- 所有贡献者和使用者
+- [TdxQuant documentation](https://github.com/xxx111ooo/TdxQuant_Docs) — reference for the Tongdaxin quantitative platform. This repository organizes a skill/guide; it does not claim to implement the platform or SDK.
+- [Claude Code](https://claude.ai/code) — Claude AI coding assistant.
+- All contributors and users.
 
-## 📞 联系方式
+## 📞 Contact
 
-- **Issues**: [GitHub Issues](https://github.com/your-username/tdxquant-skill/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/your-username/tdxquant-skill/discussions)
+- **Issues:** [GitHub Issues](https://github.com/Alervery/TdxQuant_skill/issues).
+- **Discussions:** not enabled for this repository; use Issues for questions.
 
 ## 🌟 Star History
 
-如果这个项目对您有帮助，请给一个 Star ⭐️
+If this project helps you, a star is appreciated. ⭐️
 
 ---
 
@@ -265,6 +297,6 @@ tq.close()
 
 **Made with ❤️ for Chinese Quantitative Traders**
 
-[⬆ 返回顶部](#tdxquant-技能---通达信量化交易助手)
+[⬆ Back to top](#tdxquant-skill--tongdaxin-quantitative-trading-assistant)
 
 </div>
